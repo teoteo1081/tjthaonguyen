@@ -57,7 +57,8 @@
       // script nằm trong <head> (chạy trước khi có <body>): nhận trang theo thẻ meta, dự phòng theo đường dẫn
       const page = cvVariant || /(^|\/)(cv|editor_cv)\.html$/.test(location.pathname) ? 'cv' : 'portfolio';
       const active = typeof id === 'string' && /^G-[A-Z0-9]{6,12}$/.test(id) && location.protocol === 'https:' && location.hostname === host
-        && document.documentElement.getAttribute('data-w17-mode') !== 'creator' && !navigator.webdriver;
+        && document.documentElement.getAttribute('data-w17-mode') !== 'creator' && !navigator.webdriver
+        && (() => { try { return window.top === window.self; } catch (e) { return false; } })(); // trong iframe (trang showcase) -> không đếm trùng
       const lang = () => (document.documentElement.lang || 'vi').slice(0, 2);
       const t = (k) => (T[k] && (T[k][lang()] || T[k].vi)) || k;
       const stored = () => {

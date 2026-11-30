@@ -44,7 +44,8 @@
       // script nằm trong <head> (chạy trước khi có <body>): nhận trang theo thẻ meta, dự phòng theo đường dẫn
       const page = cvVariant || /(^|\/)(cv|editor_cv)\.html$/.test(location.pathname) ? 'cv' : 'portfolio';
       const active = typeof id === 'string' && /^G-[A-Z0-9]{6,12}$/.test(id) && location.protocol === 'https:' && location.hostname === host
-        && document.documentElement.getAttribute('data-w17-mode') !== 'creator' && !navigator.webdriver;
+        && document.documentElement.getAttribute('data-w17-mode') !== 'creator' && !navigator.webdriver
+        && (() => { try { return window.top === window.self; } catch (e) { return false; } })(); // trong iframe (trang showcase) -> không đếm trùng
       const lang = () => (document.documentElement.lang || 'vi').slice(0, 2);
       const t = (k) => (T[k] && (T[k][lang()] || T[k].vi)) || k;
       const stored = () => {
@@ -479,6 +480,13 @@
           </a>
         </div>
 
+        <!-- Video: CV + Portfolio thật chạy song song (Concept B2) — nguồn video do #w17-video-script gán theo ngôn ngữ -->
+        <figure class="w17-video-hero mx-auto w-full max-w-[20rem] sm:max-w-sm space-y-3 pt-2">
+          <video class="w-full aspect-[4/5] rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl shadow-emerald-500/10 bg-slate-950" data-w17-video="b2_loop" data-autoplay="1" muted loop playsinline controls preload="none" width="720" height="900" data-i18n-aria="video_loop_aria" aria-label="Video: CV và Portfolio của TJ tự cuộn song song trên hai điện thoại"></video>
+          <figcaption class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 text-balance"><span data-i18n="video_loop_caption" class="editable-node">CV Online &amp; Portfolio của TJ — website thật, đang&nbsp;chạy</span></figcaption>
+          <a href="./showcase.html" data-w17-href="showcase.html" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-800 dark:text-slate-200 bg-white dark:bg-zinc-900 border border-slate-300 dark:border-zinc-700 hover:border-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 transition-all"><span data-i18n="video_showcase_btn" class="editable-node">👆 Tự cuộn thử 2 website song song</span></a>
+        </figure>
+
       </div>
     </section>
 
@@ -500,6 +508,12 @@
         <h2 data-i18n="eco_title" class="editable-node text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight text-balance">Dịch vụ &amp; <span class="inline-block" data-auto-tail="">Giải pháp</span></h2>
         <p data-i18n="eco_property" data-tail="" class="editable-node text-balance text-xs sm:text-sm font-mono font-semibold text-cyan-700 dark:text-cyan-400">Tự động hóa vận hành • Dashboard BI • Thuế Mỹ • Lương thưởng &amp; hoa hồng • Website • Quảng cáo &amp; <span class="inline-block" data-auto-tail="">Đo lường</span></p>
       </div>
+
+      <!-- Video giới thiệu dịch vụ 26 giây (Concept A) — bấm mới phát, có nhạc nền -->
+      <figure class="w17-video-promo mx-auto w-full max-w-[20rem] sm:max-w-sm space-y-3">
+        <p class="text-center text-sm sm:text-base font-semibold text-slate-800 dark:text-slate-200 text-balance"><span data-i18n="video_promo_title" class="editable-node">26 giây: TJ giúp bạn bớt việc tay thế&nbsp;nào</span></p>
+        <video class="w-full aspect-[4/5] rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl shadow-emerald-500/10 bg-slate-950" data-w17-video="a_promo" controls playsinline preload="none" width="720" height="900" data-i18n-aria="video_promo_aria" aria-label="Video giới thiệu dịch vụ của TJ (có nhạc nền, chữ trên hình)"></video>
+      </figure>
 
       <!-- 1. CỤM 6 DỊCH VỤ (lưới 3 cột: 2 chính, 2 chuyên ngành, 2 nhận làm) -->
       <div data-w17-card-group="services" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
@@ -2189,6 +2203,11 @@
         hero_btn_dashboard: "Xem dịch vụ ↓",
         hero_btn_github: "🐙 Xem GitHub ↗",
         hero_btn_capability: "📄 Xem CV & hồ sơ năng lực",
+        video_loop_caption: "CV Online & Portfolio của TJ — website thật, đang chạy",
+        video_loop_aria: "Video: CV và Portfolio của TJ tự cuộn song song trên hai điện thoại",
+        video_showcase_btn: "👆 Tự cuộn thử 2 website song song",
+        video_promo_title: "26 giây: TJ giúp bạn bớt việc tay thế nào",
+        video_promo_aria: "Video giới thiệu dịch vụ của TJ (có nhạc nền, chữ trên hình)",
         dash_tag: "Dữ liệu mẫu • Dashboard BI & KPI",
         dash_title: "Phân Tích Hiệu Suất & Phễu <span class='inline-block'>Chuyển Đổi</span>",
         dash_disclaimer: "* Toàn bộ số trong khối này là dữ liệu mẫu để minh họa bộ lọc KPI và phễu bán hàng. Đây không phải kết quả thật của khách hàng nào. Ví dụ cho dịch vụ 4: lương thưởng & hoa hồng.",
@@ -2411,6 +2430,11 @@
         hero_btn_dashboard: "View services ↓",
         hero_btn_github: "🐙 View GitHub Profile ↗",
         hero_btn_capability: "📄 View CV",
+        video_loop_caption: "TJ's online CV & Portfolio — real, live websites",
+        video_loop_aria: "Video: TJ's CV and Portfolio scrolling side by side on two phones",
+        video_showcase_btn: "👆 Try both sites side by side",
+        video_promo_title: "26 seconds: how TJ cuts your manual work",
+        video_promo_aria: "TJ service intro video (background music, on-screen text)",
         dash_tag: "Sample data • BI & KPI dashboard",
         dash_title: "Performance & <span class='inline-block'>Funnel Analytics</span>",
         dash_disclaimer: "* Every figure in this block is sample data illustrating KPI filters and a sales funnel. They are not real results from any client. Example for service 4: sales compensation & commissions.",
@@ -2633,6 +2657,11 @@
         hero_btn_dashboard: "Ver servicios ↓",
         hero_btn_github: "🐙 Perfil de GitHub ↗",
         hero_btn_capability: "📄 Ver CV",
+        video_loop_caption: "CV online y Portafolio de TJ — sitios web reales y activos",
+        video_loop_aria: "Video: el CV y el Portafolio de TJ desplazándose lado a lado en dos teléfonos",
+        video_showcase_btn: "👆 Prueba ambos sitios lado a lado",
+        video_promo_title: "26 segundos: cómo TJ reduce tu trabajo manual",
+        video_promo_aria: "Video de presentación de servicios de TJ (música de fondo, texto en pantalla)",
         dash_tag: "Datos de ejemplo • Panel BI y KPI",
         dash_title: "Análisis de Rendimiento y <span class='inline-block'>Embudo Comercial</span>",
         dash_disclaimer: "* Todas las cifras de este bloque son datos de muestra que ilustran filtros de KPI y un embudo de ventas. No son resultados reales de ningún cliente. Ejemplo del servicio 4: compensación y comisiones.",
@@ -2855,6 +2884,11 @@
         hero_btn_dashboard: "查看服务 ↓",
         hero_btn_github: "🐙 访问GitHub主页 ↗",
         hero_btn_capability: "📄 查看简历",
+        video_loop_caption: "TJ 的在线简历与作品集 — 真实上线的网站",
+        video_loop_aria: "视频：TJ 的简历与作品集在两部手机上并排滚动",
+        video_showcase_btn: "👆 并排试用两个网站",
+        video_promo_title: "26 秒：TJ 如何减少您的手工工作",
+        video_promo_aria: "TJ 服务介绍视频（背景音乐，画面文字）",
         dash_tag: "示例数据 • BI 与 KPI 看板",
         dash_title: "业务绩效与<span class='inline-block'>转化漏斗分析</span>",
         dash_disclaimer: "* 本区块所有数字均为示例数据，用于演示 KPI 筛选与销售漏斗，并非任何客户的真实成果。示例对应服务 4：薪酬与佣金。",
@@ -5530,4 +5564,44 @@
     })();
   </script>
 
+<script id="w17-video-script">
+  // Video Portfolio: gán nguồn theo ngôn ngữ (vi -> bản VI, còn lại -> bản EN), chỉ tải khi gần khung nhìn,
+  // B2 tự chạy tắt tiếng (trừ khi người xem bật "giảm chuyển động"), A bấm mới phát. Ghi sự kiện GA4 (mã ngắn).
+  (() => {
+    const vids = Array.from(document.querySelectorAll('video[data-w17-video]'));
+    const css = document.querySelector('link[href*="assets/portfolio-base.css"]');
+    const base = css ? css.href.replace(/portfolio-base\.css.*$/, 'video/') : './assets/video/';
+    const root = base.replace(/assets\/video\/$/, '');
+    document.querySelectorAll('a[data-w17-href]').forEach((a) => { a.href = root + a.getAttribute('data-w17-href'); });
+    if (!vids.length) return;
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const langOf = () => ((document.documentElement.lang || 'vi').slice(0, 2) === 'vi' ? 'vi' : 'en');
+    const track = (name, v) => { try { if (window.w17Track) window.w17Track(name, { video: v.dataset.w17Video }); } catch (e) {} };
+    const auto = (v) => v.dataset.autoplay === '1' && !reduce;
+    const setPoster = (v) => { v.poster = base + v.dataset.w17Video + '_' + langOf() + '.jpg'; };
+    const load = (v) => {
+      const src = base + v.dataset.w17Video + '_' + langOf() + '.mp4';
+      if (v.dataset.src === src) return;
+      v.dataset.src = src; setPoster(v); v.src = src;
+      if (auto(v) && v.dataset.inview === '1') v.play().catch(() => {});
+    };
+    vids.forEach((v) => {
+      setPoster(v);
+      v.addEventListener('play', () => { if (!auto(v) || !v.muted) track('video_play', v); });
+      v.addEventListener('ended', () => track('video_complete', v));
+      v.addEventListener('volumechange', () => { if (!v.muted && !v.dataset.unmuted) { v.dataset.unmuted = '1'; track('video_unmute', v); } });
+    });
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+        const v = e.target; v.dataset.inview = e.isIntersecting ? '1' : '0';
+        if (e.isIntersecting && !v.dataset.src) load(v);
+        if (auto(v) && v.dataset.src) { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }
+      }), { rootMargin: '200px 0px' });
+      vids.forEach((v) => io.observe(v));
+    } else vids.forEach((v) => { v.dataset.inview = '1'; load(v); });
+    // đổi ngôn ngữ -> đổi bản video đang hiện
+    new MutationObserver(() => vids.forEach((v) => { if (v.dataset.src) load(v); else setPoster(v); }))
+      .observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  })();
+</script>
 </body></html>

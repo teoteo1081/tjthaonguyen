@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TJ — CV &amp; Portfolio song song</title>
+<meta name="description" content="Xem CV Online và Portfolio của TJ (Vận hành &amp; Phân tích Dữ liệu) chạy song song trên hai màn hình điện thoại.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://teoteo1081.github.io/tjthaonguyen/showcase.html">
+<!-- Bản B1 của Concept B (nguồn: repo W17_03_Ad_Creative, conceptB/b1_interactive). Trang nằm CÙNG thư mục với cv.html/index.html
+     nên điều khiển được iframe (tự cuộn website thật, dừng khi người xem chạm). GA4 trong iframe tự tắt để không đếm trùng. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ===== BẢNG ĐIỀU KHIỂN (Đạo diễn sửa ở đây) ===== */
+  :root {
+    --bg: #070b18; --bg2: #141032; --text: #ffffff; --muted: #b8c0d9;
+    --accent: #ff5c9a;   /* hồng — nữ tính */
+    --accent2: #2dd4bf;  /* teal — màu website */
+    --phone-w: 300px;    /* bề ngang 1 điện thoại trên máy tính */
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh; color: var(--text); font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+    background: radial-gradient(1200px 800px at 15% -10%, var(--bg2), transparent 60%),
+                radial-gradient(900px 700px at 110% 110%, rgba(255,92,154,.18), transparent 60%), var(--bg);
+    display: flex; flex-direction: column; align-items: center; padding: 32px 16px 40px; gap: 24px;
+  }
+  header { text-align: center; max-width: 56rem; }
+  .kicker { font-size: 13px; font-weight: 700; letter-spacing: .28em; color: var(--accent); }
+  h1 { margin: 10px 0 8px; font-size: clamp(26px, 5.2vw, 46px); line-height: 1.12; font-weight: 800; text-wrap: balance; }
+  .sub { margin: 0; color: var(--muted); font-size: clamp(14px, 2.4vw, 17px); text-wrap: balance; }
+  .stage { display: flex; gap: clamp(12px, 3vw, 40px); justify-content: center; align-items: flex-start; width: 100%; }
+  .device { display: flex; flex-direction: column; align-items: center; gap: 14px; flex: 0 1 var(--phone-w); min-width: 0; }
+  .phone {
+    position: relative; width: 100%; aspect-ratio: 418 / 872; border-radius: 13% / 6.3%; padding: 3.4%;
+    background: linear-gradient(145deg, #2a2f45, #0d1020);
+    box-shadow: 0 30px 70px rgba(0,0,0,.55), 0 0 0 1.5px rgba(255,255,255,.08), 0 0 60px rgba(255,92,154,.18);
+  }
+  .screen { position: relative; width: 100%; height: 100%; border-radius: 11% / 5.3%; overflow: hidden; background: #000; }
+  /* iframe giữ khổ 390×844 của điện thoại thật rồi thu nhỏ theo khung */
+  .screen iframe, .screen .shots { position: absolute; left: 0; top: 0; width: 390px; height: 844px; border: 0; transform-origin: 0 0; }
+  .screen .shots { height: auto; }
+  .screen .shots img { display: block; width: 390px; height: auto; }
+  .notch { position: absolute; top: 1.4%; left: 50%; transform: translateX(-50%); width: 28%; height: 3.4%; border-radius: 99px; background: #000; z-index: 2; pointer-events: none; }
+  .label { font-weight: 800; letter-spacing: .2em; font-size: 13px; padding: 6px 16px; border-radius: 99px; border: 2px solid; }
+  .label.cv { border-color: var(--accent); background: rgba(255,92,154,.14); }
+  .label.pf { border-color: var(--accent2); background: rgba(45,212,191,.14); }
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 18px; border-radius: 14px;
+    font: 700 14px/1.2 inherit; font-family: inherit; color: var(--text); text-decoration: none; cursor: pointer;
+    background: #131d31; border: 1px solid #26354d; transition: background .2s, border-color .2s, transform .1s;
+  }
+  .btn:hover { background: #1a2742; border-color: rgba(45,212,191,.6); }
+  .btn:active { transform: translateY(1px); }
+  .btn:focus-visible { outline: 3px solid var(--accent2); outline-offset: 2px; }
+  .btn.primary { background: linear-gradient(90deg, var(--accent), #ff8a5c); border: 0; color: #1a0610; }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .hint { color: var(--muted); font-size: 13px; text-align: center; margin: 0; }
+  .cta { text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center; }
+  .cta strong { font-size: clamp(18px, 3.4vw, 24px); text-wrap: balance; }
+  @media (max-width: 480px) { body { padding-top: 20px; } .label { font-size: 11px; padding: 5px 10px; } }
+</style>
+</head>
+<body>
+  <header>
+    <div class="kicker">FREELANCE · REMOTE</div>
+    <h1>CV Online &amp; Portfolio của&nbsp;TJ</h1>
+    <p class="sub">Vận hành &amp; Phân tích Dữ liệu · Tự động hóa quy trình · Dashboard&nbsp;BI</p>
+  </header>
+
+  <main class="stage" aria-label="Hai website chạy song song">
+    <section class="device" aria-labelledby="lb-cv">
+      <div class="phone"><div class="screen" data-key="cv"><span class="notch"></span></div></div>
+      <span class="label cv" id="lb-cv">CV ONLINE</span>
+    </section>
+    <section class="device" aria-labelledby="lb-pf">
+      <div class="phone"><div class="screen" data-key="portfolio"><span class="notch"></span></div></div>
+      <span class="label pf" id="lb-pf">PORTFOLIO</span>
+    </section>
+  </main>
+
+  <div class="controls">
+    <button type="button" class="btn" id="toggle" aria-pressed="false">⏸ Tạm dừng tự cuộn</button>
+    <button type="button" class="btn" id="live" hidden>👆 Xem website thật trong khung</button>
+  </div>
+  <p class="hint" id="hint">Chạm hoặc cuộn trong một màn hình để tự xem — tự cuộn sẽ tạm dừng.</p>
+
+  <div class="cta">
+    <strong>Cần bớt việc làm tay? Nhắn TJ&nbsp;ngay.</strong>
+    <div class="controls">
+      <a class="btn primary" id="go-cv" href="./cv.html">Mở CV</a>
+      <a class="btn" id="go-pf" href="./index.html">Mở Portfolio</a>
+    </div>
+  </div>
+
+<script>
+/* ===== CẤU HÌNH CHUYỂN ĐỘNG (Đạo diễn sửa ở đây) =====
+   speed: px/giây (khổ điện thoại 390px) · direction: 'down' = bắt đầu cuộn xuống, 'up' = bắt đầu từ cuối trang
+   range: [từ, tới] tính theo tỉ lệ chiều dài trang (0 = đầu, 1 = cuối) · pauseMs: dừng ở hai đầu · resumeMs: tự chạy lại sau khi người xem thôi thao tác */
+const SHOW = {
+  cv:        { file: 'cv.html',    speed: 70, direction: 'down', range: [0, 0.62], pauseMs: 1200 },
+  portfolio: { file: 'index.html', speed: 85, direction: 'up',   range: [0, 0.55], pauseMs: 1200 },
+  resumeMs: 4000,
+  publicBase: 'https://teoteo1081.github.io/tjthaonguyen/',
+  shotsBase: '../../public/capture/',   // ảnh chụp thật dùng khi không điều khiển được iframe
+};
+
+// Cùng nguồn với website (đặt trong repo web, hoặc máy chủ local gốc D:\Python\Git) => điều khiển iframe thật.
+// Trang nằm cạnh cv.html/index.html (cùng nguồn) -> luôn điều khiển được iframe website thật.
+const sameOriginBase = './';
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let playing = !reduceMotion;
+const players = [];
+
+function fit(screen, el) {           // thu khổ 390px về đúng bề ngang màn hình
+  const k = screen.clientWidth / 390;
+  el.style.transform = `scale(${k})`;
+  el.dataset.k = k;
+}
+
+function makePlayer(screen, key, cfg, mode, meta) {
+  const p = { key, cfg, mode, y: 0, dir: cfg.direction === 'up' ? -1 : 1, hold: 0, userUntil: 0, max: 0, el: null };
+  if (mode === 'live') {
+    const f = document.createElement('iframe');
+    f.title = key === 'cv' ? 'CV Online của TJ' : 'Portfolio của TJ';
+    f.src = (sameOriginBase || SHOW.publicBase) + cfg.file;
+    f.loading = 'lazy';
+    screen.appendChild(f); p.el = f;
+    f.addEventListener('load', () => {
+      try {
+        const d = f.contentDocument; d.documentElement.style.scrollBehavior = 'auto';
+        const stop = () => { p.userUntil = performance.now() + SHOW.resumeMs; };
+        ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((ev) => d.addEventListener(ev, stop, { passive: true }));
+        const h = d.documentElement.scrollHeight - 844;
+        p.min = h * cfg.range[0]; p.max = h * cfg.range[1];
+        p.y = p.dir < 0 ? p.max : p.min; p.ok = true;
+      } catch (e) { p.ok = false; }    // khác nguồn: chỉ xem/cuộn tay, không tự cuộn
+    });
+  } else {
+    const box = document.createElement('div'); box.className = 'shots';
+    (meta.tiles || []).forEach((t) => { const im = new Image(); im.alt = ''; im.decoding = 'async';
+      im.src = SHOW.shotsBase + t.file.replace(/^capture\//, ''); box.appendChild(im); });
+    box.setAttribute('role', 'img');
+    box.setAttribute('aria-label', (key === 'cv' ? 'Ảnh chụp CV Online' : 'Ảnh chụp Portfolio') + ' đang tự cuộn');
+    screen.appendChild(box); p.el = box;
+    const h = meta.height - 844;
+    p.min = h * cfg.range[0]; p.max = h * cfg.range[1]; p.y = p.dir < 0 ? p.max : p.min; p.ok = true;
+    const stop = () => { p.userUntil = performance.now() + SHOW.resumeMs; };
+    screen.addEventListener('wheel', (e) => { e.preventDefault(); stop(); p.y = Math.max(p.min, Math.min(meta.height - 844, p.y + e.deltaY)); }, { passive: false });
+    let ty = null;
+    screen.addEventListener('touchstart', (e) => { stop(); ty = e.touches[0].clientY; }, { passive: true });
+    screen.addEventListener('touchmove', (e) => { if (ty === null) return; e.preventDefault(); stop();
+      const k = +box.dataset.k || 1; const y = e.touches[0].clientY; p.y = Math.max(0, Math.min(meta.height - 844, p.y + (ty - y) / k)); ty = y; }, { passive: false });
+  }
+  fit(screen, p.el);
+  return p;
+}
+
+function tick(t0) {
+  let last = performance.now();
+  const step = (now) => {
+    const dt = Math.min(64, now - last) / 1000; last = now;
+    for (const p of players) {
+      if (!p.ok) continue;
+      const busy = now < p.userUntil;
+      if (playing && !busy) {
+        if (p.hold > 0) p.hold -= dt * 1000;
+        else {
+          p.y += p.dir * p.cfg.speed * dt;
+          if (p.y >= p.max) { p.y = p.max; p.dir = -1; p.hold = p.cfg.pauseMs; }
+          if (p.y <= p.min) { p.y = p.min; p.dir = 1; p.hold = p.cfg.pauseMs; }
+        }
+      }
+      if (p.mode === 'live') {
+        try { if (playing && !busy) p.el.contentWindow.scrollTo(0, p.y); else p.y = p.el.contentWindow.scrollY; } catch (e) { p.ok = false; }
+      } else {
+        p.el.style.transform = `scale(${p.el.dataset.k}) translateY(${-p.y}px)`;
+      }
+    }
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+async function start() {
+  let meta = {};
+  // trên web: luôn dùng website thật (không cần ảnh chụp dự phòng)
+  const mode = sameOriginBase || !meta.cv ? 'live' : 'shots';
+  document.querySelectorAll('.screen').forEach((s) => {
+    const key = s.dataset.key; players.push(makePlayer(s, key, SHOW[key], mode, meta[key] || {}));
+  });
+  if (mode === 'shots') {
+    const live = document.getElementById('live'); live.hidden = false;
+    document.getElementById('hint').textContent = 'Đang xem ảnh chụp thật của website. Bấm “Xem website thật” để tự cuộn và bấm thử.';
+    live.addEventListener('click', () => {
+      players.forEach((p) => { p.el.remove(); });
+      players.length = 0;
+      document.querySelectorAll('.screen').forEach((s) => { const key = s.dataset.key; players.push(makePlayer(s, key, SHOW[key], 'live', {})); });
+      live.hidden = true;
+      document.getElementById('hint').textContent = 'Website thật trong khung — cuộn và bấm thử như trên điện thoại.';
+    });
+  }
+  addEventListener('resize', () => players.forEach((p) => fit(p.el.parentElement, p.el)));
+  tick();
+}
+
+const toggle = document.getElementById('toggle');
+function syncToggle() { toggle.textContent = playing ? '⏸ Tạm dừng tự cuộn' : '▶ Chạy tự cuộn'; toggle.setAttribute('aria-pressed', String(!playing)); }
+toggle.addEventListener('click', () => { playing = !playing; syncToggle(); });
+syncToggle();
+start();
+</script>
+</body>
+</html>
