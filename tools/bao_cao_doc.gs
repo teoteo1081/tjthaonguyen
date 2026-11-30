@@ -256,3 +256,27 @@ function taoCotLinkBaoCao() {
   });
   sh.autoResizeColumn(col);
 }
+
+/** Tab «Link theo kênh»: 2 cột cuối = link web MỚI tjthaonguyen (KHÔNG ngày tháng), lấy từ link cột CV/Portfolio
+ *  (web cũ tjnguyenthao, CÓ ngày tháng) và chỉ đổi tên web — giữ nguyên mã ?r= / UTM. Chạy lại bao nhiêu lần cũng được. */
+function taoCotWebMoi() {
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Link theo kênh');
+  const last = sh.getLastRow();
+  const head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(String);
+  const OLD_CV = 'CV (web cũ — CÓ ngày tháng)', OLD_PF = 'Portfolio (web cũ — CÓ ngày tháng)';
+  const NEW_CV = 'CV mới (KHÔNG ngày tháng)', NEW_PF = 'Portfolio mới (KHÔNG ngày tháng)';
+  sh.getRange(1, 2).setValue(OLD_CV); sh.getRange(1, 3).setValue(OLD_PF);
+  const colOf = (name) => { let c = head.indexOf(name) + 1; if (!c) { c = sh.getLastColumn() + 1; sh.getRange(1, c).setValue(name).setFontWeight('bold'); } return c; };
+  const cCv = colOf(NEW_CV), cPf = colOf(NEW_PF);
+  for (let r = 2; r <= last; r++) {
+    [[2, cCv], [3, cPf]].forEach(([from, to]) => {
+      const rt = sh.getRange(r, from).getRichTextValue();
+      const url = rt && (rt.getLinkUrl() || (rt.getRuns().find(x => x.getLinkUrl()) || {getLinkUrl: () => null}).getLinkUrl());
+      if (!url) { sh.getRange(r, to).clearContent(); return; }
+      const nu = url.replace(/tjnguyenthao/g, 'tjthaonguyen');
+      sh.getRange(r, to).setRichTextValue(SpreadsheetApp.newRichTextValue().setText(rt.getText()).setLinkUrl(nu).build());
+    });
+  }
+  sh.getRange(1, 2, 1, sh.getLastColumn()).setFontWeight('bold');
+  sh.autoResizeColumn(cCv); sh.autoResizeColumn(cPf);
+}
