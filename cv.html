@@ -131,14 +131,30 @@
         };
       }
 
-      // GA4 đã giữ địa chỉ đầy đủ (page_location) -> làm sạch thanh địa chỉ: bỏ r và utm_* để người xem chỉ thấy link gọn.
+      // Google tag TỰ gửi page_view đầu tiên theo ĐỊA CHỈ ĐANG HIỆN (bỏ qua page_location trong config) -> GA4 tính nguồn
+      // theo lượt này. Nên: đưa link UTM đầy đủ lên thanh địa chỉ trước, chờ GA4 gửi xong lượt đầu (hoặc tối đa 8 giây)
+      // rồi mới làm sạch (bỏ r, utm_*) để người xem chỉ thấy link gọn.
       try {
-        const q = new URLSearchParams(location.search);
-        const drop = Array.from(q.keys()).filter((k) => k === 'r' || /^utm_/.test(k));
-        if (drop.length) {
+        const clean = () => {
+          const q = new URLSearchParams(location.search);
+          const drop = Array.from(q.keys()).filter((k) => k === 'r' || /^utm_/.test(k));
+          if (!drop.length) return;
           drop.forEach((k) => q.delete(k));
           const rest = q.toString();
           history.replaceState(history.state, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
+        };
+        if (!active) clean();
+        else {
+          if (trackedHref !== location.href) history.replaceState(history.state, '', trackedHref);
+          let done = false;
+          const finish = () => { if (!done) { done = true; clean(); } };
+          try {
+            const po = new PerformanceObserver((list) => {
+              if (list.getEntries().some((e) => /google-analytics\.com\/(g\/)?collect/.test(e.name))) { po.disconnect(); setTimeout(finish, 300); }
+            });
+            po.observe({ type: 'resource', buffered: true });
+          } catch (e) {}
+          setTimeout(finish, 8000);
         }
       } catch (e) {}
 

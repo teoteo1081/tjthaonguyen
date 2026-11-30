@@ -53,6 +53,8 @@ def _public_context(b, env, tz="Asia/Ho_Chi_Minh"):
         sent.append(route.request.url)
         if "googletagmanager.com/gtag/js" in route.request.url:
             route.fulfill(status=200, body=b"/* stub */", headers={"Content-Type": "application/javascript"})
+        elif "google-analytics.com/g/collect" in route.request.url:
+            route.fulfill(status=204, body=b"")   # trả lời giả tại chỗ, KHÔNG ra Google
         else:
             route.abort()
 
@@ -261,7 +263,13 @@ def t_short_links(b, env):
         loc = cfgs[0][2].get("page_location") if cfgs else None
         if loc != PUBLIC + want_loc:
             bad.append(f"{path}: page_location={loc}")
+        # Google tag tự gửi page_view đầu tiên theo ĐỊA CHỈ ĐANG HIỆN -> trước lượt gửi đầu, thanh địa chỉ phải là link UTM đầy đủ
+        if pg.url != PUBLIC + want_loc:
+            bad.append(f"{path}: trước lượt GA4 đầu, thanh địa chỉ={pg.url}")
+        # giả lập lượt gửi đầu của GA4 (route trả 204, không ra Google) -> trang làm sạch thanh địa chỉ
+        pg.evaluate("fetch('https://www.google-analytics.com/g/collect?v=2&en=page_view').catch(() => {})")
+        pg.wait_for_timeout(900)
         if pg.url != PUBLIC + want_bar:
-            bad.append(f"{path}: thanh địa chỉ={pg.url}")
+            bad.append(f"{path}: sau lượt GA4 đầu, thanh địa chỉ={pg.url}")
     ctx.close()
-    R.record("R8", "R8-05 link gọn ?r=: mã nơi đăng/bạn bè/nhóm -> page_location dạng UTM, thanh địa chỉ sạch (bỏ r, utm_*); link UTM dài và tham số khác giữ đúng", not bad, " | ".join(bad[:6]))
+    R.record("R8", "R8-05 link gọn ?r=: mã nơi đăng/bạn bè/nhóm -> page_location dạng UTM; thanh địa chỉ hiện link UTM cho lượt GA4 đầu rồi mới sạch (bỏ r, utm_*); link UTM dài và tham số khác giữ đúng", not bad, " | ".join(bad[:6]))
