@@ -4151,7 +4151,9 @@
       loadStructuredEditsIntoTranslations();
 
       // 2. Áp dụng ngôn ngữ đã lưu để F5 không bao giờ hiển thị sai ngôn ngữ
-      const savedLang = w17GetPref(W17_LANG_KEY, W17_IS_CREATOR ? 'vi' : w17DetectLang(), W17_LOCALES);
+      // Link có ?lang=en (vd. bài đăng tiếng Anh) thì hiện đúng ngôn ngữ đó, không phụ thuộc trình duyệt hay lựa chọn đã lưu.
+      const urlLang = W17_IS_CREATOR ? '' : (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
+      const savedLang = W17_LOCALES.includes(urlLang) ? urlLang : w17GetPref(W17_LANG_KEY, W17_IS_CREATOR ? 'vi' : w17DetectLang(), W17_LOCALES);
       switchLanguage(savedLang, false);
 
       renderPowerBIMatrices('all');

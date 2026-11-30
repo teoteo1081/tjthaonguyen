@@ -3235,7 +3235,9 @@
       reflowExpCV();
 
       // 3. Áp dụng ngôn ngữ đã lưu từ w17_03_lang để F5 luôn đúng ngôn ngữ
-      const savedLang = getPrefCV(LANG_KEY_CV, IS_CREATOR_CV ? 'vi' : detectLangCV(), LOCALES_CV);
+      // Link có ?lang=en (vd. bài đăng tiếng Anh) thì hiện đúng ngôn ngữ đó, không phụ thuộc trình duyệt hay lựa chọn đã lưu.
+      const urlLang = IS_CREATOR_CV ? '' : (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
+      const savedLang = LOCALES_CV.includes(urlLang) ? urlLang : getPrefCV(LANG_KEY_CV, IS_CREATOR_CV ? 'vi' : detectLangCV(), LOCALES_CV);
       switchLanguageCV(savedLang, false);
 
       const root = document.getElementById('portfolio-root');

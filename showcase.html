@@ -63,6 +63,7 @@
   .hint { color: var(--muted); font-size: 13px; text-align: center; margin: 0; }
   .cta { text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center; }
   .cta strong { font-size: clamp(18px, 3.4vw, 24px); text-wrap: balance; }
+  .cta .pair { flex-wrap: nowrap; }
   @media (max-width: 480px) { body { padding-top: 20px; } .label { font-size: 11px; padding: 5px 10px; } }
 </style>
 </head>
@@ -91,9 +92,10 @@
   <p class="hint" id="hint">Chạm hoặc cuộn trong một màn hình để tự xem — tự cuộn sẽ tạm dừng.</p>
 
   <div class="cta">
-    <strong>Cần bớt việc làm tay? Nhắn TJ&nbsp;ngay.</strong>
-    <div class="controls">
-      <a class="btn primary" id="go-cv" href="./cv.html">Mở CV</a>
+    <strong>Cần bớt việc làm tay? Cần landing page chạy quảng cáo? Liên hệ TJ&nbsp;ngay.</strong>
+    <a class="btn primary" id="go-zalo" href="https://zalo.me/0855239805" target="_blank" rel="noopener noreferrer">💬 Nhắn Zalo cho TJ</a>
+    <div class="controls pair">
+      <a class="btn" id="go-cv" href="./cv.html">Mở CV</a>
       <a class="btn" id="go-pf" href="./index.html">Mở Portfolio</a>
     </div>
   </div>
